@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "point_order": [
+    "top_left",
+    "top_right",
+    "bottom_right",
+    "bottom_left"
+  ],
+  "protocol": "Annotate the full floor plane clipped by the image frame. Ignore furniture and other occluders. Points are ordered: top_left, top_right, bottom_right, bottom_left.",
+  "images": {
+    "rooms/image.png": {
+      "status": "annotated",
+      "image_width": 600,
+      "image_height": 600,
+      "coordinate_space": "image_pixels_with_outside_frame_allowed",
+      "point_ordering": "free_click_order",
+      "construction_padding": {
+        "x": 140,
+        "y": 140,
+        "scale": 1.0
+      },
+      "construction_points": [
+        [
+          126.72358591248667,
+          434.77054429028817
+        ],
+        [
+          -14.151547491995728,
+          599.1248665955177
+        ],
+        [
+          610.3948772678763,
+          599.1248665955177
+        ],
+        [
+          470.65101387406617,
+          434.1515474919957
+        ]
+      ],
+      "construction_quad": [
+        [
+          470.65101387406617,
+          434.1515474919957
+        ],
+        [
+          610.3948772678763,
+          599.1248665955177
+        ],
+        [
+          -14.151547491995728,
+          599.1248665955177
+        ],
+        [
+          126.72358591248667,
+          434.77054429028817
+        ]
+      ],
+      "frame_clipped_polygon": [
+        [
+          470.65101387406617,
+          434.1515474919957
+        ],
+        [
+          599.0,
+          585.6727501447134
+        ],
+        [
+          599.0,
+          599.0
+        ],
+        [
+          0.0,
+          599.0
+        ],
+        [
+          0.0,
+          582.614727854856
+        ],
+        [
+          126.72358591248667,
+          434.77054429028817
+        ]
+      ],
+      "occluded": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "source": "manual",
+      "updated_at": "2026-03-24T20:11:55+03:00"
+    },
+    "rooms/room.jpg": {
+      "status": "annotated",
+      "image_width": 940,
+      "image_height": 529,
+      "coordinate_space": "image_pixels_with_outside_frame_allowed",
+      "point_ordering": "free_click_order",
+      "construction_padding": {
+        "x": 621,
+        "y": 420,
+        "scale": 3.0
+      },
+      "construction_points": [
+        [
+          -1.5572315882874932,
+          184.38331854480919
+        ],
+        [
+          680.849157054126,
+          141.13220940550133
+        ],
+        [
+          -1.4436557231588267,
+          824.9210292812777
+        ],
+        [
+          1539.7027506654836,
+          398.9760425909494
+        ]
+      ],
+      "construction_quad": [
+        [
+          680.849157054126,
+          141.13220940550133
+        ],
+        [
+          1539.7027506654836,
+          398.9760425909494
+        ],
+        [
+          -1.4436557231588267,
+          824.9210292812777
+        ],
+        [
+          -1.5572315882874932,
+          184.38331854480919
+        ]
+      ],
+      "frame_clipped_polygon": [
+        [
+          0.0,
+          528.0
+        ],
+        [
+          0.0,
+          184.28462076808674
+        ],
+        [
+          680.849157054126,
+          141.13220940550133
+        ],
+        [
+          939.0,
+          218.6338969810664
+        ],
+        [
+          939.0,
+          528.0
+        ]
+      ],
+      "occluded": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "source": "manual",
+      "updated_at": "2026-03-24T20:06:08+03:00"
+    },
+    "rooms/уу.png": {
+      "status": "annotated",
+      "image_width": 705,
+      "image_height": 493,
+      "coordinate_space": "image_pixels_with_outside_frame_allowed",
+      "point_ordering": "free_click_order",
+      "construction_padding": {
+        "x": 78,
+        "y": 70,
+        "scale": 0.5
+      },
+      "construction_points": [
+        [
+          0.6894409937888213,
+          424.2919254658385
+        ],
+        [
+          392.57763975155285,
+          357.14285714285717
+        ],
+        [
+          -13.062111801242224,
+          557.223602484472
+        ],
+        [
+          709.6583850931678,
+          489.9937888198758
+        ]
+      ],
+      "construction_quad": [
+        [
+          392.57763975155285,
+          357.14285714285717
+        ],
+        [
+          709.6583850931678,
+          489.9937888198758
+        ],
+        [
+          -13.062111801242224,
+          557.223602484472
+        ],
+        [
+          0.6894409937888213,
+          424.2919254658385
+        ]
+      ],
+      "frame_clipped_polygon": [
+        [
+          392.57763975155285,
+          357.14285714285717
+        ],
+        [
+          704.0,
+          487.62303076389605
+        ],
+        [
+          704.0,
+          490.52015022389145
+        ],
+        [
+          688.0916149068331,
+          492.0
+        ],
+        [
+          0.0,
+          492.0
+        ],
+        [
+          0.0,
+          430.95652173913044
+        ],
+        [
+          0.6894409937888213,
+          424.2919254658385
+        ]
+      ],
+      "occluded": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "source": "manual",
+      "updated_at": "2026-03-24T20:15:18+03:00"
+    }
+  },
+  "point_count": 4,
+  "point_ordering": "free_click_order",
+  "coordinate_space": "image_pixels_with_outside_frame_allowed"
+}

@@ -1,0 +1,121 @@
+[segmentation]
+checkpoint_path = "best_mask2former.pt"
+device = "cpu"
+floor_label = 2
+wall_label = 1
+resize_inputs = false
+
+[geometry]
+mode = "hybrid_mask_quad"
+min_component_area_ratio = 0.0015
+cleanup_kernel_size = 7
+plane_close_kernel_size = 15
+side_fit_start_ratio = 0.33
+top_band_percentile = 40.0
+bottom_band_percentile = 75.0
+wall_contact_dilation_ratio = 0.03
+min_contact_columns = 24
+max_top_line_slope = 0.18
+max_bottom_line_slope = 0.08
+
+[rendering]
+texture_scale = 1.0
+feather_sigma = 1.2
+illumination_sigma = 31.0
+shadow_sigma = 9.0
+shadow_floor = 0.75
+illumination_min = 0.75
+illumination_max = 1.35
+brightness_gain_min = 0.85
+brightness_gain_max = 1.15
+match_room_floor_direction = true
+
+[batch]
+rooms_dir = "rooms"
+floors_dir = "floors"
+output_dir = "outputs"
+pair_mode = "cartesian"
+
+[annotation]
+images_dir = "rooms"
+output_path = "annotations/floor_plane_keypoints.json"
+window_width = 1600
+window_height = 980
+magnifier_radius = 28
+magnifier_scale = 5
+canvas_pad_ratio = 0.22
+canvas_pad_min_px = 140
+pad_scale_step = 0.25
+min_pad_scale = 0.5
+max_pad_scale = 4.0
+preview_alpha = 0.38
+preview_default_rotation_deg = 0.0
+preview_rotation_step_deg = 5.0
+preview_default_scale = 1.0
+preview_scale_step = 0.1
+preview_min_scale = 0.35
+preview_max_scale = 3.0
+
+[benchmark]
+lsun_root = "C:/Users/Juice_Lover/Downloads/LSUN2016_surface_relabel/surface_relabel"
+output_dir = "outputs/floor_plane_benchmark"
+splits = ["val"]
+parallel_n_jobs = -1
+parallel_batch_size = 24
+save_best_per_method = 20
+save_worst_per_method = 20
+local_annotation_path = "annotations/floor_plane_keypoints.json"
+local_top_k_methods = 3
+local_preview_floor = "floors/catalog.webp"
+
+[learned_floor_plane]
+enabled = true
+lsun_root = "C:/Users/Juice_Lover/Downloads/LSUN2016_surface_relabel/surface_relabel"
+cache_path = "outputs/floor_plane_learning/lsun_geometry_cache.npz"
+checkpoint_path = "outputs/floor_plane_learning/best_learned_geometry.pt"
+metrics_path = "outputs/floor_plane_learning/train_metrics.json"
+train_splits = ["train"]
+val_splits = ["val"]
+input_size = 128
+profile_bins = 64
+batch_size = 64
+epochs = 20
+learning_rate = 0.001
+weight_decay = 0.0001
+hidden_dim = 256
+dropout = 0.1
+patience = 5
+seed = 13
+num_workers = 0
+x_extent = 4.5
+center_extent = 2.0
+max_theta_deg = 87.0
+candidate_methods = ["wall_contact_quad", "mask_vp_quad", "current_auto_quad", "mask_convex_quad"]
+force_rebuild_cache = false
+
+[learned_floor_plane_rgb]
+enabled = true
+lsun_root = "C:/Users/Juice_Lover/Downloads/LSUN2016_surface_relabel/surface_relabel"
+teacher_cache_path = "outputs/floor_plane_learning/lsun_geometry_cache.npz"
+rgb_cache_path = "outputs/floor_plane_learning/lsun_rgb_teacher_cache_320.npz"
+checkpoint_path = "outputs/floor_plane_learning/best_rgb_resnet_geometry_320.pt"
+metrics_path = "outputs/floor_plane_learning/train_rgb_metrics_320.json"
+warm_start_checkpoint = "outputs/floor_plane_learning/best_rgb_resnet_geometry.pt"
+input_size = 320
+batch_size = 8
+epochs = 12
+learning_rate = 0.0003
+weight_decay = 0.0001
+hidden_dim = 256
+dropout = 0.2
+patience = 4
+seed = 13
+num_workers = 0
+pretrained = true
+force_rebuild_cache = false
+use_amp = true
+channels_last = true
+matmul_precision = "high"
+x_extent = 4.5
+center_extent = 2.0
+max_theta_deg = 87.0
